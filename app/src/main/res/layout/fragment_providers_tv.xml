@@ -75,7 +75,8 @@
                 android:id="@+id/tv_profile_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="#FFFFFF"
+                android:fontFamily="@font/outfit_family"
+                android:textColor="@color/lumina_text_primary"
                 android:textSize="18sp"
                 tools:text="Default" />
 
@@ -84,7 +85,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/main_menu_change_profile"
-                android:textColor="#B3FFFFFF"
+                android:textColor="@color/lumina_text_secondary"
                 android:textSize="11sp" />
         </LinearLayout>
     </LinearLayout>
@@ -95,6 +96,9 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
         android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_lumina_glass_chip"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -104,10 +108,12 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="70dp"
         android:layout_marginEnd="70dp"
+        android:fontFamily="@font/syne_family"
         android:gravity="center"
         android:text="@string/providers_choose_title"
-        android:textColor="#FFFFFF"
-        android:textSize="30sp"
+        android:textColor="@color/lumina_text_primary"
+        android:textSize="36sp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@id/rv_providers"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

@@ -4,17 +4,25 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/app_background_color"
-    android:padding="48dp">
+    android:background="?attr/app_background_color">
+
+    <com.streamflixreborn.streamflix.ui.LuminaAuroraView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/tv_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
+        android:fontFamily="@font/syne_family"
         android:text="@string/app_name"
-        android:textColor="#FFFFFF"
-        android:textSize="36sp"
+        android:textColor="@color/lumina_text_primary"
+        android:textSize="44sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -25,7 +33,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/profile_who_is_watching"
-        android:textColor="#808080"
+        android:textColor="@color/lumina_text_secondary"
         android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -33,11 +41,14 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_profiles"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="48dp"
         android:layout_marginTop="64dp"
+        android:layout_marginEnd="48dp"
         android:clipToPadding="false"
         android:padding="16dp"
+        app:layout_constrainedWidth="true"
         app:layout_constraintBottom_toTopOf="@+id/ll_profile_buttons"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -50,7 +61,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/profile_no_profiles"
-        android:textColor="#808080"
+        android:textColor="@color/lumina_text_secondary"
         android:textSize="20sp"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="@id/rv_profiles"
@@ -63,7 +74,9 @@
         android:id="@+id/ll_profile_buttons"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="48dp"
         android:layout_marginTop="32dp"
+        android:layout_marginEnd="48dp"
         android:gravity="center"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -79,7 +92,7 @@
             android:paddingHorizontal="24dp"
             android:text="@string/profile_add_btn"
             android:textAllCaps="false"
-            android:textColor="#808080"
+            android:textColor="@color/lumina_text_primary"
             android:textSize="18sp" />
 
         <Button
@@ -91,7 +104,7 @@
             android:paddingHorizontal="24dp"
             android:text="@string/profile_manage_btn"
             android:textAllCaps="false"
-            android:textColor="#808080"
+            android:textColor="@color/lumina_text_primary"
             android:textSize="18sp" />
 
     </LinearLayout>

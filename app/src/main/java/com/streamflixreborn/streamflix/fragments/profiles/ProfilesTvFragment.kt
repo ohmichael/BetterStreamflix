@@ -12,7 +12,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.streamflixreborn.streamflix.R
 import com.streamflixreborn.streamflix.adapters.ProfileAdapter
 import com.streamflixreborn.streamflix.databinding.FragmentProfilesTvBinding
@@ -74,7 +74,7 @@ class ProfilesTvFragment : Fragment() {
         )
 
         binding.rvProfiles.apply {
-            layoutManager = GridLayoutManager(requireContext(), 6)
+            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
             adapter = profileAdapter
         }
 
