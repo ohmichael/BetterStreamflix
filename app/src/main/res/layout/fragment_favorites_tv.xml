@@ -4,11 +4,20 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <com.streamflixreborn.streamflix.ui.LuminaAuroraView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
     <Button
         android:id="@+id/btn_favorites_reorder_mode"
         android:layout_width="wrap_content"
         android:layout_height="48dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="16dp"
         android:layout_marginEnd="28dp"
         android:background="@drawable/bg_favorites_action_tv"
         android:backgroundTint="@null"
@@ -16,6 +25,8 @@
         android:paddingEnd="18dp"
         android:stateListAnimator="@animator/item_season_tv_zoom"
         android:text="@string/favorites_rearrange_on"
+        android:textAllCaps="false"
+        android:fontFamily="@font/outfit_family"
         android:textColor="@color/favorites_action_text_tv"
         android:textStyle="bold"
         app:layout_constraintEnd_toStartOf="@id/btn_favorites_reorder"
@@ -25,7 +36,7 @@
         android:id="@+id/btn_favorites_reorder"
         android:layout_width="wrap_content"
         android:layout_height="48dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="16dp"
         android:layout_marginEnd="32dp"
         android:background="@drawable/bg_favorites_action_tv"
         android:backgroundTint="@null"
@@ -33,6 +44,8 @@
         android:paddingEnd="18dp"
         android:stateListAnimator="@animator/item_season_tv_zoom"
         android:text="@string/favorites_reorder_categories"
+        android:textAllCaps="false"
+        android:fontFamily="@font/outfit_family"
         android:textColor="@color/favorites_action_text_tv"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
@@ -49,7 +62,7 @@
         android:id="@+id/rv_favorites"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="16dp"
         android:clipChildren="false"
         android:clipToPadding="false"
         android:paddingStart="16dp"
@@ -61,15 +74,33 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/favorites_actions_bottom" />
 
+    <ImageView
+        android:id="@+id/iv_favorites_empty"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:alpha="0.82"
+        android:src="@drawable/ic_favorite_disable"
+        android:tint="@color/lumina_crimson"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/tv_favorites_empty"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed" />
+
     <TextView
         android:id="@+id/tv_favorites_empty"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:fontFamily="@font/manrope_family"
         android:text="@string/favorites_empty"
+        android:textColor="@color/lumina_text_secondary"
+        android:textSize="18sp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/iv_favorites_empty" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

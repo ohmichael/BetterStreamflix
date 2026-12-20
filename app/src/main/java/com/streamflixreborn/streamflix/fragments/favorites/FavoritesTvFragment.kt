@@ -307,6 +307,7 @@ class FavoritesTvFragment : Fragment() {
                     }
                 }
         }
+        binding.ivFavoritesEmpty.isVisible = gridItems.isEmpty()
         binding.tvFavoritesEmpty.isVisible = gridItems.isEmpty()
         binding.rvFavorites.isVisible = gridItems.isNotEmpty()
         binding.btnFavoritesReorder.isEnabled = gridItems.isNotEmpty()

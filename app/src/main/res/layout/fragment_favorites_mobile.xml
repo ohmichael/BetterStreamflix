@@ -3,11 +3,22 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
+
+    <com.streamflixreborn.streamflix.ui.LuminaAuroraView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <ImageButton
         android:id="@+id/btn_favorites_reorder_mode"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:layout_marginEnd="8dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_lumina_icon_button"
         android:contentDescription="@string/favorites_rearrange_on"
         android:padding="12dp"
         android:src="@drawable/ic_reorder_white"
@@ -18,8 +29,9 @@
         android:id="@+id/btn_favorites_reorder"
         android:layout_width="48dp"
         android:layout_height="48dp"
+        android:layout_marginTop="8dp"
         android:layout_marginEnd="64dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/bg_lumina_icon_button"
         android:contentDescription="@string/favorites_reorder_categories"
         android:padding="12dp"
         android:src="@drawable/ic_sort"
@@ -48,15 +60,33 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/favorites_actions_bottom" />
 
+    <ImageView
+        android:id="@+id/iv_favorites_empty"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:alpha="0.82"
+        android:src="@drawable/ic_favorite_disable"
+        android:tint="@color/lumina_crimson"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/tv_favorites_empty"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed" />
+
     <TextView
         android:id="@+id/tv_favorites_empty"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:fontFamily="@font/manrope_family"
         android:text="@string/favorites_empty"
+        android:textColor="@color/lumina_text_secondary"
+        android:textSize="16sp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/iv_favorites_empty" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

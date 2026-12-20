@@ -10,7 +10,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.ColorUtils
+import androidx.core.view.doOnPreDraw
 import androidx.recyclerview.widget.RecyclerView
 import com.streamflixreborn.streamflix.R
 import com.streamflixreborn.streamflix.utils.ThemeManager
@@ -50,9 +52,13 @@ internal object SettingsListStyler {
             recyclerView.context.dp(if (isTv) 28 else 18),
         )
 
+        while (recyclerView.itemDecorationCount > 0) {
+            recyclerView.removeItemDecorationAt(0)
+        }
+
         recyclerView.addOnChildAttachStateChangeListener(object : RecyclerView.OnChildAttachStateChangeListener {
             override fun onChildViewAttachedToWindow(view: View) {
-                styleRow(view, isTv)
+                view.doOnPreDraw { styleRow(view, isTv) }
             }
 
             override fun onChildViewDetachedFromWindow(view: View) = Unit
@@ -108,46 +114,90 @@ internal object SettingsListStyler {
         ).also {
             view.setTag(R.id.settings_row_defaults, it)
         }
-        val hasChevron = view.findViewById<View>(R.id.settings_chevron) != null
-        if (!hasChevron) {
-            val isCategoryHeader = summary == null && !view.isClickable && !view.isFocusable
-            val categoryTopMargin = if (isCategoryHeader) context.dp(if (isTv) 18 else 12) else defaults.marginTop
-
-            layoutParams?.setMargins(
-                defaults.marginLeft,
-                categoryTopMargin,
-                defaults.marginRight,
-                defaults.marginBottom,
-            )
-            view.layoutParams = layoutParams
-            view.background = defaults.background
-            view.minimumHeight = defaults.minHeight
-            view.setPadding(
-                defaults.paddingLeft,
-                defaults.paddingTop,
-                defaults.paddingRight,
-                defaults.paddingBottom,
-            )
-
-            title.setTextColor(defaults.titleColor)
-            title.setTextSize(TypedValue.COMPLEX_UNIT_PX, defaults.titleSizePx)
-            title.typeface = Typeface.DEFAULT
-            title.letterSpacing = 0f
-
-            summary?.apply {
-                visibility = if (text.isNullOrBlank()) View.GONE else View.VISIBLE
-                defaults.summaryColor?.let(::setTextColor)
-                defaults.summarySizePx?.let { setTextSize(TypedValue.COMPLEX_UNIT_PX, it) }
-            }
-            icon?.imageTintList = null
-            return
-        }
-
         val palette = ThemeManager.palette(UserPreferences.selectedTheme)
         val surfaceColor = resolveThemeColor(view, R.attr.app_background_color, 0xFF181818.toInt())
         val titleColor = palette.tvHeaderPrimary
         val summaryColor = palette.tvHeaderSecondary
         val accentColor = palette.mobileNavActive
+        val hasChevron = view.findViewById<View>(R.id.settings_chevron) != null
+        val outfitTypeface = typeface(view, R.font.outfit_family) ?: Typeface.create("sans-serif-medium", Typeface.NORMAL)
+        val manropeTypeface = typeface(view, R.font.manrope_family) ?: Typeface.create("sans-serif", Typeface.NORMAL)
+
+        if (!hasChevron) {
+            val isCategoryHeader = !view.isClickable && !view.isFocusable
+            if (isCategoryHeader) {
+                layoutParams?.setMargins(
+                    context.dp(if (isTv) 32 else 20),
+                    context.dp(if (isTv) 22 else 18),
+                    context.dp(if (isTv) 32 else 20),
+                    context.dp(if (isTv) 4 else 3),
+                )
+                view.layoutParams = layoutParams
+                view.background = defaults.background
+                view.minimumHeight = 0
+                view.setPadding(
+                    context.dp(4),
+                    context.dp(2),
+                    context.dp(4),
+                    context.dp(2),
+                )
+                title.setTextColor(accentColor)
+                title.setTextSize(TypedValue.COMPLEX_UNIT_SP, if (isTv) 13f else 12f)
+                title.typeface = outfitTypeface
+                title.letterSpacing = 0.09f
+                title.setAllCaps(true)
+                icon?.imageTintList = null
+                return
+            }
+
+            val rowBackgroundColor = ColorUtils.blendARGB(surfaceColor, titleColor, if (isTv) 0.055f else 0.045f)
+            val rowBorderColor = ColorUtils.blendARGB(surfaceColor, summaryColor, 0.26f)
+            val rowHighlightColor = ColorUtils.blendARGB(surfaceColor, accentColor, if (isTv) 0.18f else 0.13f)
+            val rowHighlightBorderColor = ColorUtils.blendARGB(surfaceColor, accentColor, 0.54f)
+
+            layoutParams?.setMargins(
+                context.dp(if (isTv) 28 else 16),
+                context.dp(if (isTv) 4 else 3),
+                context.dp(if (isTv) 28 else 16),
+                context.dp(if (isTv) 4 else 3),
+            )
+            view.layoutParams = layoutParams
+            view.background = createRowBackground(
+                view = view,
+                isTv = isTv,
+                defaultColor = rowBackgroundColor,
+                defaultStrokeColor = rowBorderColor,
+                activeColor = rowHighlightColor,
+                activeStrokeColor = rowHighlightBorderColor,
+                radiusDp = if (isTv) 18 else 16,
+            )
+            view.minimumHeight = context.dp(if (isTv) 64 else 56)
+            view.setPadding(
+                context.dp(if (isTv) 24 else 18),
+                context.dp(if (isTv) 13 else 11),
+                context.dp(if (isTv) 24 else 18),
+                context.dp(if (isTv) 13 else 11),
+            )
+
+            title.setTextColor(titleColor)
+            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, if (isTv) 18f else 15f)
+            title.typeface = outfitTypeface
+            title.letterSpacing = 0f
+            title.setAllCaps(false)
+
+            summary?.apply {
+                visibility = if (text.isNullOrBlank()) View.GONE else View.VISIBLE
+                setTextColor(summaryColor)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, if (isTv) 13f else 12f)
+                typeface = manropeTypeface
+                maxLines = 2
+            }
+            icon?.drawable?.let {
+                icon.imageTintList = ColorStateList.valueOf(accentColor)
+            }
+            return
+        }
+
         val rowBackgroundColor = ColorUtils.blendARGB(surfaceColor, titleColor, if (isTv) 0.09f else 0.07f)
         val rowBorderColor = ColorUtils.blendARGB(surfaceColor, summaryColor, 0.42f)
         val rowHighlightColor = ColorUtils.blendARGB(surfaceColor, accentColor, if (isTv) 0.22f else 0.18f)
@@ -155,9 +205,9 @@ internal object SettingsListStyler {
 
         layoutParams?.setMargins(
             context.dp(if (isTv) 28 else 16),
-            context.dp(if (isTv) 8 else 6),
+            context.dp(if (isTv) 6 else 6),
             context.dp(if (isTv) 28 else 16),
-            context.dp(if (isTv) 8 else 6),
+            context.dp(if (isTv) 6 else 6),
         )
         view.layoutParams = layoutParams
         view.background = createRowBackground(
@@ -168,22 +218,24 @@ internal object SettingsListStyler {
             activeColor = rowHighlightColor,
             activeStrokeColor = rowHighlightBorderColor,
         )
-        view.minimumHeight = context.dp(if (isTv) 88 else 72)
+        view.minimumHeight = context.dp(if (isTv) 76 else 72)
         view.setPadding(
             context.dp(if (isTv) 28 else 20),
-            context.dp(if (isTv) 18 else 16),
+            context.dp(if (isTv) 13 else 16),
             context.dp(if (isTv) 28 else 20),
-            context.dp(if (isTv) 18 else 16),
+            context.dp(if (isTv) 13 else 16),
         )
 
         title.setTextColor(titleColor)
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, if (isTv) 20f else 16f)
-        title.typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, if (isTv) 18f else 16f)
+        title.typeface = outfitTypeface
         title.letterSpacing = 0f
+        title.setAllCaps(false)
 
         summary?.apply {
             setTextColor(summaryColor)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, if (isTv) 14f else 13f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, if (isTv) 13f else 13f)
+            typeface = manropeTypeface
             maxLines = 2
         }
 
@@ -199,8 +251,8 @@ internal object SettingsListStyler {
         defaultStrokeColor: Int,
         activeColor: Int,
         activeStrokeColor: Int,
+        radiusDp: Int = if (isTv) 22 else 18,
     ): Drawable {
-        val radiusDp = if (isTv) 22 else 18
         val defaultStrokeDp = 1
         val activeStrokeDp = if (isTv) 2 else 1
 
@@ -239,6 +291,10 @@ internal object SettingsListStyler {
         setColor(fillColor)
         setStroke(view.context.dp(strokeDp), strokeColor)
     }
+
+    private fun typeface(view: View, fontRes: Int): Typeface? = runCatching {
+        ResourcesCompat.getFont(view.context, fontRes)
+    }.getOrNull()
 
     private fun resolveThemeColor(view: View, attr: Int, fallback: Int): Int {
         val typedValue = android.util.TypedValue()
