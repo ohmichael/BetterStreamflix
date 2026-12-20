@@ -3,8 +3,8 @@
     <item android:state_focused="true">
         <shape android:shape="rectangle">
             <corners android:radius="360dp" />
-            <solid android:color="@color/lumina_focus" />
-            <stroke android:width="3dp" android:color="@color/lumina_crimson" />
+            <solid android:color="@color/lumina_crimson" />
+            <stroke android:width="2dp" android:color="@color/lumina_focus" />
         </shape>
     </item>
     <item android:state_pressed="true">
