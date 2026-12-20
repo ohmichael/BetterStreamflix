@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">ستريم فليكس</string>
+    <string name="app_name">BetterStreamflix</string>
 
     <string name="profile_who_is_watching">من يشاهد؟</string>
     <string name="profile_no_profiles">لا توجد ملفات تعريف بعد</string>

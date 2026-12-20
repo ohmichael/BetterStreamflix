@@ -15,8 +15,8 @@ import kotlin.math.max
 
 object InAppUpdater {
 
-    private const val REPO_OWNER = "streamflix-reborn2"
-    private const val REPO_NAME = "streamflix"
+    private const val REPO_OWNER = "BetterStreamflix"
+    private const val REPO_NAME = "BetterStreamflix"
 
     private data class Version(val name: String) : Comparable<Version> {
         override operator fun compareTo(other: Version): Int {
