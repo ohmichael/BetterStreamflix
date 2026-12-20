@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lumina_space">#0A0D14</color>
+    <color name="lumina_space_deep">#05070C</color>
+    <color name="lumina_space_raised">#111827</color>
+    <color name="lumina_glass">#B8121826</color>
+    <color name="lumina_glass_strong">#E6111B29</color>
+    <color name="lumina_glass_soft">#33FFFFFF</color>
+    <color name="lumina_stroke">#2EFFFFFF</color>
+    <color name="lumina_stroke_strong">#59FFFFFF</color>
+    <color name="lumina_text_primary">#F4F7FB</color>
+    <color name="lumina_text_secondary">#A8B3C7</color>
+    <color name="lumina_text_muted">#6F7B91</color>
+    <color name="lumina_crimson">#E50914</color>
+    <color name="lumina_crimson_deep">#8F060E</color>
+    <color name="lumina_teal">#2BB8A6</color>
+    <color name="lumina_violet">#7C5CFF</color>
+    <color name="lumina_focus">#F6F8FF</color>
+</resources>

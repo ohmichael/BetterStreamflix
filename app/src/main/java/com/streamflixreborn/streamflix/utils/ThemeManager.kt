@@ -153,13 +153,13 @@ object ThemeManager {
             tvHeaderSecondary = color("#CFB7DA"),
         )
         else -> Palette(
-            mobileNavBackground = color("#1E2129"),
-            mobileNavActive = color("#C6C6C6"),
-            mobileNavInactive = color("#808080"),
-            systemBar = color("#1E2129"),
-            tvNavBackground = color("#181818"),
-            tvHeaderPrimary = color("#FFFFFF"),
-            tvHeaderSecondary = color("#B3FFFFFF"),
+            mobileNavBackground = color("#F20A0D14"),
+            mobileNavActive = color("#E50914"),
+            mobileNavInactive = color("#76839A"),
+            systemBar = color("#05070C"),
+            tvNavBackground = color("#E60A0D14"),
+            tvHeaderPrimary = color("#F4F7FB"),
+            tvHeaderSecondary = color("#A8B3C7"),
         )
     }
 

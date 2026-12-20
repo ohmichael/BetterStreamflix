@@ -2,28 +2,30 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_selected="true">
         <shape android:shape="rectangle">
-            <solid android:color="#262B36" />
-            <stroke android:width="2dp" android:color="#7DB3E8" />
-            <corners android:radius="16dp" />
+            <solid android:color="@color/lumina_glass_strong" />
+            <stroke android:width="2dp" android:color="@color/lumina_crimson" />
+            <corners android:radius="18dp" />
         </shape>
     </item>
     <item android:state_pressed="true">
         <shape android:shape="rectangle">
-            <solid android:color="#303642" />
-            <corners android:radius="16dp" />
+            <solid android:color="#38FFFFFF" />
+            <stroke android:width="1dp" android:color="@color/lumina_stroke_strong" />
+            <corners android:radius="18dp" />
         </shape>
     </item>
     <item android:state_focused="true">
         <shape android:shape="rectangle">
-            <solid android:color="#262B36" />
-            <stroke android:width="2dp" android:color="#FFFFFF" />
-            <corners android:radius="16dp" />
+            <solid android:color="@color/lumina_glass_strong" />
+            <stroke android:width="2dp" android:color="@color/lumina_crimson" />
+            <corners android:radius="18dp" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#1F232B" />
-            <corners android:radius="16dp" />
+            <solid android:color="@color/lumina_glass" />
+            <stroke android:width="1dp" android:color="@color/lumina_stroke" />
+            <corners android:radius="18dp" />
         </shape>
     </item>
 </selector>

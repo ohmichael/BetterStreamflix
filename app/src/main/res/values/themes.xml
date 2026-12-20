@@ -3,7 +3,16 @@
     <style name="AppTheme.Mobile" parent="Theme.AppCompat">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-        <item name="app_background_color">#181818</item>
+        <item name="app_background_color">@color/lumina_space</item>
+        <item name="android:windowBackground">@drawable/bg_lumina_window</item>
+        <item name="android:colorBackground">@color/lumina_space</item>
+        <item name="colorAccent">@color/lumina_crimson</item>
+        <item name="colorControlActivated">@color/lumina_crimson</item>
+        <item name="colorControlNormal">@color/lumina_text_secondary</item>
+        <item name="android:textColorPrimary">@color/lumina_text_primary</item>
+        <item name="android:textColorSecondary">@color/lumina_text_secondary</item>
+        <item name="android:fontFamily">@font/manrope_family</item>
+        <item name="alertDialogTheme">@style/Theme.Lumina.Dialog.Alert</item>
         <item name="home_gradient_drawable">@drawable/bg_home_gradient_default</item>
         <item name="movie_banner_gradient_drawable">@drawable/bg_movie_banner_gradient_default</item>
         <item name="tv_show_banner_gradient_drawable">@drawable/bg_tv_show_banner_gradient_default</item>
@@ -12,6 +21,7 @@
 
     <style name="BottomNavLabelStyle" parent="Widget.Design.BottomNavigationView">
         <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">@font/outfit_family</item>
     </style>
 
     <!-- Tema Nero Amoled/Oled per Mobile -->
@@ -135,13 +145,20 @@
 
     <!-- Tema di Default per TV -->
     <style name="AppTheme.Tv" parent="Theme.Leanback">
-        <item name="app_background_color">#181818</item>
+        <item name="app_background_color">@color/lumina_space</item>
         <item name="preferenceTheme">@style/PreferenceThemeOverlayLeanback</item>
-        <item name="alertDialogTheme">@style/Theme.AppCompat.Dialog.Alert</item>
-        <item name="colorAccent">#FFFFFF</item>
-        <item name="colorControlActivated">#FFFFFF</item>
-        <item name="colorControlNormal">#BDBDBD</item>
-        <item name="android:windowBackground">@drawable/bg_splash_screen</item>
+        <item name="alertDialogTheme">@style/Theme.Lumina.Dialog.Alert</item>
+        <item name="colorAccent">@color/lumina_crimson</item>
+        <item name="colorControlActivated">@color/lumina_crimson</item>
+        <item name="colorControlNormal">@color/lumina_text_secondary</item>
+        <item name="android:textColorPrimary">@color/lumina_text_primary</item>
+        <item name="android:textColorSecondary">@color/lumina_text_secondary</item>
+        <item name="android:fontFamily">@font/manrope_family</item>
+        <item name="android:windowBackground">@drawable/bg_lumina_window</item>
+        <item name="defaultBrandColor">@color/lumina_space</item>
+        <item name="defaultSearchColor">@color/lumina_space</item>
+        <item name="defaultSearchBrightColor">@color/lumina_space_raised</item>
+        <item name="defaultSearchIconColor">@color/lumina_text_primary</item>
         <item name="home_gradient_drawable">@drawable/bg_home_gradient_default</item>
         <item name="movie_banner_gradient_drawable">@drawable/bg_movie_banner_gradient_default</item>
         <item name="tv_show_banner_gradient_drawable">@drawable/bg_tv_show_banner_gradient_default</item>
@@ -330,6 +347,15 @@
         <item name="movie_banner_gradient_drawable">@drawable/bg_movie_banner_gradient_neon</item>
         <item name="tv_show_banner_gradient_drawable">@drawable/bg_tv_show_banner_gradient_neon</item>
         <item name="category_swiper_gradient_drawable">@drawable/fg_category_swiper_neon</item>
+    </style>
+
+    <style name="Theme.Lumina.Dialog.Alert" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_lumina_glass_panel</item>
+        <item name="android:colorBackground">@color/lumina_space_raised</item>
+        <item name="android:textColorPrimary">@color/lumina_text_primary</item>
+        <item name="android:textColorSecondary">@color/lumina_text_secondary</item>
+        <item name="android:fontFamily">@font/manrope_family</item>
+        <item name="colorAccent">@color/lumina_crimson</item>
     </style>
 
     <!-- Stile Dialogo Nero Amoled/Oled -->

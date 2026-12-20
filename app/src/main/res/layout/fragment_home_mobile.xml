@@ -6,6 +6,15 @@
     android:layout_height="match_parent"
     tools:context=".fragments.home.HomeMobileFragment">
 
+    <com.streamflixreborn.streamflix.ui.LuminaAuroraView
+        android:id="@+id/lumina_home_background"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <ImageView
         android:id="@+id/iv_home_background"
         android:layout_width="0dp"

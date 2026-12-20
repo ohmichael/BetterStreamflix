@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="lumina_space_xs">4dp</dimen>
+    <dimen name="lumina_space_sm">8dp</dimen>
+    <dimen name="lumina_space_md">16dp</dimen>
+    <dimen name="lumina_space_lg">24dp</dimen>
+    <dimen name="lumina_space_xl">32dp</dimen>
+
+    <dimen name="lumina_radius_chip">12dp</dimen>
+    <dimen name="lumina_radius_card">18dp</dimen>
+    <dimen name="lumina_radius_panel">24dp</dimen>
+    <dimen name="lumina_radius_dialog">28dp</dimen>
+
+    <dimen name="lumina_text_caption">12sp</dimen>
+    <dimen name="lumina_text_body">15sp</dimen>
+    <dimen name="lumina_text_title">20sp</dimen>
+    <dimen name="lumina_text_headline">30sp</dimen>
+    <dimen name="lumina_text_tv_title">32sp</dimen>
+    <dimen name="lumina_text_tv_headline">48sp</dimen>
+</resources>
